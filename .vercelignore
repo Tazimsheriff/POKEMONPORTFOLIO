@@ -1,0 +1,8 @@
+node_modules
+dist
+previous-*
+unused-shots
+/shots
+/assets
+/me.jpg
+_sheet.jpg
