@@ -3,11 +3,15 @@ import { createRoot } from 'react-dom/client';
 import CircularCarousel from './rb/CircularCarousel.jsx';
 import HoloCard from './rb/HoloCard.jsx';
 import TargetCursor from './rb/TargetCursor.jsx';
-import repos from './repos.json';
+import list from './repos.json';
+import descriptions from './descriptions.json';
 import { ME } from './data.js';
 import { cardArt, loadImage, month, title } from './cardArt.js';
 import { touch } from './device.js';
 import './projects.css';
+
+// Written descriptions take the place of missing or casual GitHub ones.
+const repos = list.map((r) => ({ ...r, desc: descriptions[r.name] || r.desc }));
 
 // The carousel holds one set at a time, so 47 cards don't all render at once.
 const SIZE = 12;
