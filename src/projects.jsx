@@ -11,7 +11,8 @@ import { touch } from './device.js';
 import './projects.css';
 
 // Written descriptions take the place of missing or casual GitHub ones.
-const repos = list.map((r) => ({ ...r, desc: descriptions[r.name] || r.desc }));
+const HIDDEN = ['test_demo'];
+const repos = list.filter((r) => !HIDDEN.includes(r.name)).map((r) => ({ ...r, desc: descriptions[r.name] || r.desc }));
 
 // The carousel holds one set at a time, so 47 cards don't all render at once.
 const SIZE = 12;
