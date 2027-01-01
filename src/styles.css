@@ -42,6 +42,12 @@ section{padding-top:4rem;scroll-margin-top:2rem}
 #about{padding-top:9rem}
 .statement{font:italic 400 clamp(2.2rem,5vw,3.8rem)/1.12 var(--serif);text-align:center;max-width:48rem;margin:0 auto}
 .statement em{color:var(--accent)}
+/* both lines share one grid cell, so the box keeps the height of the taller one */
+.swap-box{display:grid}
+.swap-box>*{grid-area:1/1;min-width:0}
+.swap-size{visibility:hidden}
+.swapper{display:grid}
+.swapper .pixel-swap__layer{position:static;grid-area:1/1;display:grid;align-content:center;height:auto;background:var(--bg)}
 .friends{margin:4rem 0 6rem}
 .friend{font:italic 400 1.6rem/28px var(--serif);color:var(--mute);white-space:nowrap}
 ol{list-style:none}
@@ -50,7 +56,15 @@ summary::-webkit-details-marker{display:none}
 summary h3{font:italic 400 1.75rem/1.2 var(--serif)}
 summary span,summary time{color:var(--mute);font-size:.95rem}
 summary:hover h3{color:var(--accent)}
-details p{max-width:36rem;padding-bottom:1.4rem}
+details>p{max-width:36rem;padding-bottom:1rem}
+.detail-open{margin-bottom:1.4rem;padding:.55rem 1.2rem;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 .85rem Geist,sans-serif;cursor:pointer}
+.detail{margin:auto;width:min(40rem,calc(100% - 2rem));max-height:85vh;border:0;border-radius:24px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+.detail::backdrop{background:#0d0d0db3}
+.detail>div{padding:2rem clamp(1.25rem,5vw,2.5rem) 2.5rem}
+.detail h3{font:italic 400 2.4rem/1.1 var(--serif);clear:both}
+.detail p{margin-top:1rem;white-space:pre-line;overflow-wrap:anywhere}
+.detail .detail-at{color:var(--mute);font-size:.9rem;margin-top:.4rem}
+.detail-close{float:right;width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:var(--soft);cursor:pointer}
 dl{margin-top:6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem 2.5rem}
 dt{font:italic 400 1.5rem var(--serif)}
 dd{color:var(--mute);font-size:.95rem;margin-top:.3rem}

@@ -2,14 +2,14 @@
 export const ME = {
   numbers: [
     ['5,000+', 'students reached'],
-    ['8', 'offline events in 2026'],
+    ['10+', 'offline events in 2026'],
     ['3,405', 'LinkedIn followers, up from about 2,000'],
   ],
 
   journey: [
     { when: 'Dec 2026 to now', role: 'Digital marketing intern', at: 'AtumX', url: 'https://www.atumx.in/' },
     { when: 'Jan 2026 to now', role: 'Community lead', at: 'Sapiens Campus', after: ', formerly CodeSapiens', url: 'https://sapienscampus.in',
-      note: 'Took over a student tech community and took it from one or two offline events a year to eight. Partners include Notion, MLH, Tamilpreneurship Builds and CodeOn JVM.' },
+      note: 'Took over a student tech community and took it from one or two offline events a year to more than ten. Partners include Notion, MLH, Tamilpreneurship Builds and CodeOn JVM.' },
     { when: 'Jul to Oct 2026', role: 'AI and automation intern', at: 'Actionpackd', url: 'https://actionpackd.com/',
       note: 'Built voice agents and WhatsApp workflows for real estate and other businesses, wired together with around 100 API calls.' },
     { when: 'Jun to Aug 2026', role: 'Sponsorship and outreach', at: 'HackIndia', url: 'https://hackindia.org/',

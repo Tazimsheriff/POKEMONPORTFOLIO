@@ -5,6 +5,8 @@ import LogoLoop from './rb/LogoLoop.jsx';
 import FallingText from './rb/FallingText.jsx';
 import Field from './Field.jsx';
 import Works from './Works.jsx';
+import Detail from './Detail.jsx';
+import Swap from './Swap.jsx';
 import { ME } from './data.js';
 import { touch } from './device.js';
 
@@ -72,9 +74,13 @@ export default function App() {
 
         <section id="about">
           <Rise>
-            <p className="statement">
-              In 2026 we ran <em>{ME.numbers[1][0]} offline events</em> and reached <em>{ME.numbers[0][0]} students</em>. The part I like best is when someone who came to watch leaves with something to build.
-            </p>
+            <div className="statement">
+              <Swap lines={[
+                <p>In 2026 I ran <em>{ME.numbers[1][0]} offline events</em> and reached <em>{ME.numbers[0][0]} students</em>.</p>,
+                <p>I raised up to <em>₹40k in event funding</em> and made <em>₹45k in profits</em>.</p>,
+                <p>In my second year I made <em>₹35k</em> as an intern <em>building agents for WhatsApp campaigns</em>.</p>,
+              ]} />
+            </div>
           </Rise>
           <div className="friends">
             <LogoLoop logos={FRIENDS} speed={35} gap={64} logoHeight={28} />
@@ -89,6 +95,7 @@ export default function App() {
                         {j.after}
                       </span><time>{j.when}</time></summary>
                     {j.note && <p>{j.note}</p>}
+                    <Detail job={j} />
                   </details>
                 </Rise>
               </li>
