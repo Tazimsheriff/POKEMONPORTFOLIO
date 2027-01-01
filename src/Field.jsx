@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { touch } from './device.js';
 
 // A drifting field of ordered dither: scenery passing a window, reduced to pixels.
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -18,7 +19,10 @@ export default function Field({ className }) {
   useEffect(() => {
     const canvas = ref.current, ctx = canvas.getContext('2d');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CELL = 6;
+    // Phones: under half the pixels, redrawn less often, and held still during scrolling.
+    const CELL = touch ? 9 : 6, WAIT = touch ? 140 : 60, k = CELL / 6;
+    let scrolled = -1000;
+    const onScroll = () => (scrolled = performance.now());
     const css = getComputedStyle(document.documentElement);
     const colors = ['--pale', '--mid', '--accent'].map((name) => css.getPropertyValue(name).trim());
     let w = 0, h = 0, t = 0, last = 0, frame = 0, seen = true, pointer = null;
@@ -29,7 +33,7 @@ export default function Field({ className }) {
         const ny = y / h;
         const edge = Math.pow(Math.abs(ny - 0.5) * 2, 2.2); // clear in the middle, where the words are
         for (let x = 0; x < w; x++) {
-          let v = noise(x / 22 + t * (0.4 + ny), y / 9) * 0.65 + noise(x / 7 + t * 2 * (0.4 + ny), y / 5) * 0.35;
+          let v = noise((x * k) / 22 + t * (0.4 + ny), (y * k) / 9) * 0.65 + noise((x * k) / 7 + t * 2 * (0.4 + ny), (y * k) / 5) * 0.35;
           v = v * 1.9 - 0.95 + edge * 0.75;
           if (pointer) v += Math.max(0, 1 - Math.hypot(x - pointer[0], y - pointer[1]) / 14) * 0.7;
           const level = Math.floor(v * 3 + BAYER[(y % 4) * 4 + (x % 4)] / 16);
@@ -52,8 +56,8 @@ export default function Field({ className }) {
     };
     const tick = (now) => {
       frame = requestAnimationFrame(tick);
-      if (!seen || now - last < 60) return;
-      t += Math.min(now - last, 100) / 4000;
+      if (!seen || now - last < WAIT || (touch && now - scrolled < 200)) return;
+      t += Math.min(now - last, 200) / 4000;
       last = now;
       paint();
     };
@@ -62,13 +66,15 @@ export default function Field({ className }) {
     const view = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
     resize.observe(canvas);
     view.observe(canvas);
-    addEventListener('pointermove', move);
+    if (!touch) addEventListener('pointermove', move);
+    addEventListener('scroll', onScroll, { passive: true });
     if (!still) frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       view.disconnect();
       removeEventListener('pointermove', move);
+      removeEventListener('scroll', onScroll);
     };
   }, []);
 

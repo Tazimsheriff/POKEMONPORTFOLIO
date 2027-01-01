@@ -6,7 +6,10 @@ import FallingText from './rb/FallingText.jsx';
 import Field from './Field.jsx';
 import Works from './Works.jsx';
 import { ME } from './data.js';
+import { touch } from './device.js';
 
+const BOOK = 'https://cal.com/tazim-sheriff.r-hrerfd';
+const CAMPUS = 'https://sapienscampus.in';
 const MAIL = 'mailto:tazimsheriffr@gmail.com';
 const LINKS = [
   ['GitHub', 'https://github.com/Tazimsheriff'],
@@ -32,7 +35,9 @@ function Headline() {
   return (
     <h1 key={i} aria-label="Engineer who ships agents and fills rooms">
       {LINES[i].map((line) => (
-        <SplitText key={line} tag="span" text={line} delay={28} duration={0.8} rootMargin="0px" />
+        touch
+          ? <span key={line} className="swap">{line}</span>
+          : <SplitText key={line} tag="span" text={line} delay={28} duration={0.8} rootMargin="0px" />
       ))}
     </h1>
   );
@@ -49,14 +54,14 @@ export default function App() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
         </div>
-        <a className="solid" href={MAIL}>Let’s talk ↗</a>
+        <a className="solid" href={BOOK} target="_blank" rel="noopener">Let’s talk ↗</a>
       </nav>
 
       <header className="hero" id="top">
         <Field className="field" />
         <div className="words">
           <Headline />
-          <p>I’m Tazim, building AI agents, automation and the odd robot in Chennai, and leading Sapiens Campus so other students have a room to build in.</p>
+          <p>I’m Tazim, building AI agents, automation and the odd robot in Chennai, and leading <a className="inline" href={CAMPUS} target="_blank" rel="noopener">Sapiens Campus</a> so other students have a room to build in.</p>
         </div>
       </header>
 
@@ -79,8 +84,11 @@ export default function App() {
               <li key={j.at}>
                 <Rise>
                   <details>
-                    <summary><h3>{j.role}</h3><span>{j.at}</span><time>{j.when}</time></summary>
-                    <p>{j.note}</p>
+                    <summary><h3>{j.role}</h3><span>
+                        {j.url ? <a className="inline" href={j.url} target="_blank" rel="noopener">{j.at}</a> : j.at}
+                        {j.after}
+                      </span><time>{j.when}</time></summary>
+                    {j.note && <p>{j.note}</p>}
                   </details>
                 </Rise>
               </li>

@@ -1,0 +1,25 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;color:#faf9f6;font:400 1rem/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #ff5314;outline-offset:3px}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;line-height:1.05}
+header{text-align:center;padding:1.25rem 1.25rem 0}
+.back{display:inline-block;float:left;padding:.5rem 1rem;border-radius:99px;background:#ffffff14;font-size:.9rem}
+h1{clear:both;font-size:clamp(3rem,9vw,6rem);padding-top:1.5rem}
+header p{opacity:.65;margin-top:.5rem}
+.ring{height:min(62vh,30rem);min-height:20rem;margin-top:1rem}
+.sets{display:flex;justify-content:center;align-items:center;gap:1.25rem;margin-top:.5rem}
+.sets button{height:2.8rem;padding:0 1.2rem;border:0;border-radius:99px;background:#ffffff14;color:inherit;font:500 .9rem Geist,sans-serif;cursor:pointer}
+.sets span{opacity:.65;font-size:.9rem;min-width:7rem;text-align:center}
+.focus{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.5rem 4rem;max-width:58rem;margin:5rem auto 0;padding:0 1.25rem}
+.focus>div:last-child{flex:1 1 16rem;max-width:24rem}
+.focus h2{font-size:clamp(2rem,4vw,2.8rem);overflow-wrap:anywhere}
+.focus p{margin-top:.75rem}
+.meta{opacity:.6;font-size:.9rem}
+.links{display:flex;gap:.75rem}
+.links a{padding:.6rem 1.2rem;border-radius:99px;background:#ff5314;color:#fff;font-weight:600;font-size:.9rem}
+.all{list-style:none;max-width:52rem;margin:6rem auto 0;padding:0 1.25rem 4rem}
+.all a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding:1rem .25rem;border-top:1px solid #ffffff1f}
+.all b{font-weight:500;overflow-wrap:anywhere}
+.all span{opacity:.55;font-size:.9rem}
+.all a:hover b{color:#ff5314}
